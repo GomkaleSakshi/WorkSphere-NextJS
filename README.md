@@ -1,36 +1,115 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WorkSphere – Employee & Task Management Dashboard
 
-## Getting Started
+## Project Description
 
-First, run the development server:
+WorkSphere is a multi-page Employee and Task Management Dashboard developed using Next.js as part of a 20-Day Web Development Internship Training Program.
+
+The application demonstrates Next.js App Router, shared layouts, dynamic routing, and Server and Client Components.
+
+## Technologies Used
+
+- Next.js
+- React.js
+- TypeScript
+- TSX
+- HTML
+- CSS
+
+## Features
+
+- Dashboard page
+- Employee management page
+- Task management page
+- Dynamic employee details using employee ID
+- Shared Header and Sidebar layout
+- Navigation using Next.js Link
+- Interactive Completed Tasks counter
+- Recent Activities section
+
+## Project Structure
+
+```text
+worksphere-next/
+├── app/
+│   ├── layout.tsx
+│   ├── page.tsx
+│   ├── globals.css
+│   ├── employees/
+│   │   ├── page.tsx
+│   │   └── [id]/
+│   │       └── page.tsx
+│   └── tasks/
+│       └── page.tsx
+├── components/
+│   ├── Header.tsx
+│   ├── Sidebar.tsx
+│   └── TaskCounter.tsx
+├── Day-6-Screenshots/
+└── README.md
+```
+
+## Application Routes
+
+| Route | Description |
+|---|---|
+| `/` | Dashboard |
+| `/employees` | Employee List |
+| `/employees/1` | Employee Details |
+| `/tasks` | Task Management |
+
+## Concepts Covered
+
+- Next.js App Router
+- App Directory and Layouts
+- Pages and Nested Routes
+- Dynamic Route Segments
+- Server Components
+- Client Components
+- Shared Layout
+- Next.js Navigation
+
+## Screenshots
+
+### 1. Dashboard
+
+![Dashboard](Day-6-Screenshots/Day-6-Dashboard.png)
+
+### 2. Employees Page
+
+![Employees](Day-6-Screenshots/Day-6-Employees.png)
+
+### 3. Employee Details Page
+
+![Employee Details](Day-6-Screenshots/Day-6-Employee-Details.png)
+
+### 4. Tasks Page
+
+![Tasks](Day-6-Screenshots/Day-6-Tasks.png)
+
+## How to Run the Project
+
+1. Clone the repository.
+2. Open the project folder in VS Code.
+3. Install dependencies:
+
+```bash
+npm install
+```
+
+4. Start the development server:
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+5. Open the browser and visit:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```text
+http://localhost:3000
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Internship Task
 
-## Learn More
+**Day 6: Next.js App Router**
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+**End-of-Day Submission:** Multi-route application with shared layout.
