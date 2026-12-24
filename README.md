@@ -4,7 +4,7 @@
 
 WorkSphere is a multi-page Employee and Task Management Dashboard developed using Next.js as part of a 20-Day Web Development Internship Training Program.
 
-The application demonstrates Next.js App Router, shared layouts, dynamic routing, and Server and Client Components.
+The application demonstrates Next.js App Router, shared layouts, dynamic routing, Server and Client Components, data fetching, caching, revalidation, and UI state handling.
 
 ## Technologies Used
 
@@ -14,6 +14,7 @@ The application demonstrates Next.js App Router, shared layouts, dynamic routing
 - TSX
 - HTML
 - CSS
+- REST API
 
 ## Features
 
@@ -25,6 +26,13 @@ The application demonstrates Next.js App Router, shared layouts, dynamic routing
 - Navigation using Next.js Link
 - Interactive Completed Tasks counter
 - Recent Activities section
+- Server-side data fetching
+- API-based employee list
+- API-based employee details
+- Data caching and revalidation
+- Empty state handling
+- Error handling
+- Not-found handling
 
 ## Project Structure
 
@@ -36,6 +44,7 @@ worksphere-next/
 │   ├── globals.css
 │   ├── employees/
 │   │   ├── page.tsx
+│   │   ├── error.tsx
 │   │   └── [id]/
 │   │       └── page.tsx
 │   └── tasks/
@@ -53,11 +62,13 @@ worksphere-next/
 | Route | Description |
 |---|---|
 | `/` | Dashboard |
-| `/employees` | Employee List |
-| `/employees/1` | Employee Details |
+| `/employees` | API-based Employee List |
+| `/employees/1` | Dynamic Employee Details |
 | `/tasks` | Task Management |
 
 ## Concepts Covered
+
+### Day 6 – Next.js App Router
 
 - Next.js App Router
 - App Directory and Layouts
@@ -67,6 +78,108 @@ worksphere-next/
 - Client Components
 - Shared Layout
 - Next.js Navigation
+
+### Day 7 – Data Fetching and UI States
+
+- Server-side Data Fetching
+- Client-side Data Fetching
+- Caching Concepts
+- Revalidation Concepts
+- Empty State Handling
+- Error Handling
+- Not-found Handling
+
+## Day 7 Practical Implementation
+
+### 1. Employee List Page
+
+The Employee List Page fetches employee information from a sample REST API using server-side data fetching.
+
+The page displays:
+
+- Employee Name
+- Employee Email
+- Employee Phone Number
+- View Details Link
+
+### 2. Employee Detail Page
+
+The Employee Detail Page uses dynamic routing and fetches individual employee information based on the employee ID.
+
+The page displays:
+
+- Employee ID
+- Employee Name
+- Employee Email
+- Employee Phone Number
+
+### 3. Caching and Revalidation
+
+Data revalidation is configured for 60 seconds using the Next.js fetch API.
+
+```tsx
+{ next: { revalidate: 60 } }
+```
+
+This allows Next.js to reuse cached data and revalidate it after the configured interval when requested.
+
+### 4. Empty State Handling
+
+When the employee list is empty, the application displays:
+
+```text
+No employees found.
+```
+
+### 5. Error Handling
+
+An `error.tsx` file is used to handle unexpected errors in the employee route.
+
+The error page displays:
+
+- Something went wrong!
+- Unable to load employee data.
+- Try Again button.
+
+### 6. Not-found Handling
+
+The `notFound()` function from `next/navigation` is used when the requested employee does not exist.
+
+Example:
+
+```text
+/employees/9999
+```
+
+### 7. Rendering Choice
+
+Server-side Data Fetching is used for the Employee List Page and Employee Detail Page.
+
+Reasons:
+
+- Data is fetched using Server Components.
+- Async and await can be used directly.
+- Client-side state management is not required for these pages.
+- Next.js caching and revalidation options can be configured.
+- Error and not-found states can be handled using Next.js App Router.
+
+Client-side Data Fetching was studied as part of the training, while server-side fetching was selected for the practical implementation.
+
+## API Used
+
+JSONPlaceholder is used as a sample REST API.
+
+**Employee List API:**
+
+```text
+https://jsonplaceholder.typicode.com/users
+```
+
+**Employee Detail API:**
+
+```text
+https://jsonplaceholder.typicode.com/users/1
+```
 
 ## Screenshots
 
@@ -108,8 +221,46 @@ npm run dev
 http://localhost:3000
 ```
 
-## Internship Task
+## Production Build
 
-**Day 6: Next.js App Router**
+Run the following command:
 
-**End-of-Day Submission:** Multi-route application with shared layout.
+```bash
+npm run build
+```
+
+Day 7 production build completed successfully.
+
+## Internship Tasks
+
+### Day 6: Next.js App Router
+
+**End-of-Day Submission:**
+
+Multi-route application with shared layout.
+
+### Day 7: Data Fetching and UI States in Next.js
+
+**Learning Outcome:**
+
+Fetch data using an appropriate rendering approach.
+
+**Hands-on Task:**
+
+Build a detail page and list page with robust empty/error handling.
+
+**End-of-Day Submission:**
+
+Data-driven pages and explanation of rendering choices.
+
+## Reference Material
+
+- [Next.js Data Fetching](https://nextjs.org/docs/app/getting-started/fetching-data)
+- [Next.js Error Handling](https://nextjs.org/docs/app/getting-started/error-handling)
+- [Next.js Data Fetching and Caching Tutorial](https://www.youtube.com/results?search_query=Next.js+data+fetching+caching+tutorial)
+
+## Author
+
+Sakshi Gomkale
+
+**Training:** Tech Track – Domain Specific Training

@@ -1,10 +1,12 @@
 import { Suspense } from "react";
+import { notFound } from "next/navigation";
 
-const employees = [
-  { id: 1, name: "Rahul Sharma", department: "IT" },
-  { id: 2, name: "Priya Patil", department: "HR" },
-  { id: 3, name: "Amit Deshmukh", department: "Finance" },
-];
+type Employee = {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+};
 
 async function EmployeeDetailsContent({
   params,
@@ -13,20 +15,28 @@ async function EmployeeDetailsContent({
 }) {
   const { id } = await params;
 
-  const employee = employees.find(
-    (item) => item.id === Number(id)
+  const response = await fetch(
+    `https://jsonplaceholder.typicode.com/users/${id}`,
+    { next: { revalidate: 60 } }
   );
 
-  if (!employee) {
-    return <h1>Employee Not Found</h1>;
+  if (response.status === 404) {
+    notFound();
   }
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch employee");
+  }
+
+  const employee: Employee = await response.json();
 
   return (
     <div>
       <h1>Employee Details</h1>
       <h2>{employee.name}</h2>
       <p>ID: {employee.id}</p>
-      <p>Department: {employee.department}</p>
+      <p>Email: {employee.email}</p>
+      <p>Phone: {employee.phone}</p>
     </div>
   );
 }

@@ -1,24 +1,49 @@
-const employees = [
-  { id: 1, name: "Rahul Sharma", department: "IT", status: "Active" },
-  { id: 2, name: "Priya Patil", department: "HR", status: "Active" },
-  { id: 3, name: "Amit Deshmukh", department: "Finance", status: "Inactive" },
-];
+import Link from "next/link";
 
-export default function EmployeesPage() {
+type Employee = {
+  id: number;
+  name: string;
+  email: string;
+  phone: string;
+};
+
+async function getEmployees(): Promise<Employee[]> {
+  const response = await fetch(
+"https://jsonplaceholder.typicode.com/users",
+    { next: { revalidate: 60 } }
+  );
+
+  if (!response.ok) {
+    throw new Error("Failed to fetch employees");
+  }
+
+  return response.json();
+}
+
+export default async function EmployeesPage() {
+const employees = await getEmployees();
+
   return (
     <div>
       <h1>Employees</h1>
       <p>Manage all company employees.</p>
 
-      <div className="employee-list">
-        {employees.map((employee) => (
-          <div className="employee-card" key={employee.id}>
-            <h3>{employee.name}</h3>
-            <p>Department: {employee.department}</p>
-            <p>Status: {employee.status}</p>
-          </div>
-        ))}
-      </div>
+      {employees.length === 0 ? (
+        <p>No employees found.</p>
+      ) : (
+        <div className="employee-list">
+          {employees.map((employee) => (
+            <div className="employee-card" key={employee.id}>
+              <h3>{employee.name}</h3>
+              <p>Email: {employee.email}</p>
+              <p>Phone: {employee.phone}</p>
+              <Link href={`/employees/${employee.id}`}>
+                View Details
+              </Link>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
