@@ -259,8 +259,52 @@ Data-driven pages and explanation of rendering choices.
 - [Next.js Error Handling](https://nextjs.org/docs/app/getting-started/error-handling)
 - [Next.js Data Fetching and Caching Tutorial](https://www.youtube.com/results?search_query=Next.js+data+fetching+caching+tutorial)
 
-## Author
 
+## Day 8 – Node.js and Express.js REST API
+
+### Technologies Used
+
+- Node.js
+- Express.js
+- JavaScript
+- REST API
+- JSON
+- npm
+- curl
+
+### Features
+
+- Express server setup
+- Employee REST API
+- Create employee
+- Get all employees
+- Get employee by ID
+- Update employee
+- Delete employee
+- Router, Controller and Service architecture
+- Express middleware
+- Central error handling
+- HTTP status codes
+- In-memory data storage
+
+### Backend Project Structure
+
+```text
+backend/
+├── controllers/
+│   └── employeeController.js
+├── middleware/
+│   └── errorHandler.js
+├── routes/
+│   └── employeeRoutes.js
+├── services/
+│   └── employeeService.js
+├── app.js
+├── server.js
+├── package.json
+└── package-lock.json
+
+
+## Author
 Sakshi Gomkale
 
-**Training:** Tech Track – Domain Specific Training
