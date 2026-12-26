@@ -304,6 +304,105 @@ backend/
 ├── package.json
 └── package-lock.json
 
+## Day 9 – PostgreSQL and Data Modeling
+
+### Objective
+
+Design a relational database and execute SQL queries safely using PostgreSQL.
+
+### Technologies Used
+
+- PostgreSQL 17.12
+- SQL
+- Mermaid ER Diagram
+- Visual Studio Code
+
+### Features Implemented
+
+- Created WorkSphere PostgreSQL database.
+- Designed employees and tasks tables.
+- Implemented Primary Key and Foreign Key relationships.
+- Applied NOT NULL, UNIQUE, CHECK and DEFAULT constraints.
+- Inserted sample employee and task records.
+- Created an index on employee_id.
+- Executed List, Detail and Summary queries.
+- Implemented JOIN operations.
+- Practiced transactions using BEGIN and COMMIT.
+- Implemented parameterized queries.
+- Added priority column using database migration.
+- Designed One-to-Many ER Diagram.
+
+### Database Structure
+
+```text
+database/
+├── schema.sql
+├── queries.sql
+├── sample-data.sql
+├── migration.sql
+├── transaction.sql
+└── er-diagram.png
+```
+
+### ER Diagram
+
+![WorkSphere ER Diagram](database/er-diagram.png)
+
+### Database Relationship
+
+- One employee can have multiple tasks.
+- employees.id is the Primary Key.
+- tasks.employee_id is the Foreign Key.
+
+### SQL Query Examples
+
+**List View**
+
+```sql
+SELECT * FROM employees;
+```
+
+**Detail View**
+
+```sql
+SELECT * FROM employees
+WHERE id = 1;
+```
+
+**Join Query**
+
+```sql
+SELECT employees.name, tasks.title, tasks.status
+FROM employees
+JOIN tasks
+ON employees.id = tasks.employee_id;
+```
+
+**Summary View**
+
+```sql
+SELECT
+    (SELECT COUNT(*) FROM employees) AS total_employees,
+    COUNT(*) AS total_tasks,
+    COUNT(*) FILTER (WHERE status = 'Completed') AS completed_tasks
+FROM tasks;
+```
+
+### Learning Outcome
+
+Understood relational database design, table relationships, constraints, indexes, joins, transactions, parameterized queries and database migrations.
+
+### Day 9 Submission
+
+- ER Diagram
+- Schema SQL
+- Sample SQL Queries
+
+### Reference Material
+
+- [PostgreSQL Tutorial](https://www.postgresql.org/docs/current/tutorial.html)
+- [SQLBolt](https://sqlbolt.com/)
+- [PostgreSQL Database Design and Joins Tutorial](https://www.youtube.com/results?search_query=PostgreSQL+database+design+joins+tutorial)
 
 ## Author
 Sakshi Gomkale
