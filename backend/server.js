@@ -1,5 +1,6 @@
 const express = require("express");
 const pool = require("./db");
+const authRoutes = require("./routes/authRoutes");
 
 const app = express();
 
@@ -89,6 +90,8 @@ app.delete("/api/employees/:id", async (req, res) => {
     res.status(500).json({ error: error.message });
   }
 });
+
+app.use("/api/auth", authRoutes);
 
 app.listen(process.env.PORT || 5000, () => {
   console.log("Server running on port 5000");
