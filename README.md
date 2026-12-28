@@ -471,6 +471,117 @@ The application was tested after restarting the backend server. The previously i
 
 Successfully connected the Express.js backend to PostgreSQL and implemented database-backed Employee CRUD APIs using parameterized SQL queries. Tested API operations, input validation, error handling, and database persistence.
 
+# Day 11 - Authentication and Authorization
+
+## Objective
+
+Implement secure user authentication and role-based authorization using Node.js, Express.js, PostgreSQL, bcrypt, and JWT.
+
+## Technologies Used
+
+- Node.js
+- Express.js
+- PostgreSQL
+- bcrypt
+- JSON Web Token (JWT)
+- dotenv
+
+## Features Implemented
+
+- User registration
+- Password hashing using bcrypt
+- User login and password verification
+- JWT token generation
+- Token expiration after 1 hour
+- Protected profile endpoint
+- Role-based authorization (RBAC)
+- Admin-only endpoint
+- Environment variable for JWT secret
+
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/auth/register` | Register a new user |
+| POST | `/api/auth/login` | Authenticate user and generate JWT |
+| GET | `/api/auth/profile` | Access protected profile |
+| GET | `/api/auth/admin` | Access admin-only endpoint |
+
+## Authentication Flow
+
+```text
+User Registration
+       |
+       v
+Password Hashing (bcrypt)
+       |
+       v
+PostgreSQL Database
+       |
+       v
+User Login
+       |
+       v
+Password Verification
+       |
+       v
+JWT Token Generation
+       |
+       v
+Token Verification
+       |
+       v
+Role Verification
+       |
+       v
+Protected Response
+```
+
+## Testing Results
+
+| Test | Expected Result | Status |
+|---|---|---|
+| Server startup | Server running on port 5000 | PASS |
+| User registration | User created successfully | PASS |
+| User login | JWT token generated | PASS |
+| Protected profile | Valid token accepted | PASS |
+| Access without token | 401 Unauthorized | Expected result |
+| Normal user accessing admin route | 403 Forbidden | Expected result |
+
+## Security Checklist
+
+- [x] Password hashing using bcrypt
+- [x] JWT token expiration
+- [x] Protected endpoint implementation
+- [x] Role-based authorization
+- [x] JWT secret stored in environment variable
+- [x] Password excluded from registration response
+- [ ] Production-grade secret management
+- [ ] HTTPS
+- [ ] Login rate limiting
+
+## Screenshots
+
+### 1. Server Started
+
+![Server Started](./Day-6-Screenshots/Day-11-Server-Started.png)
+
+### 2. Authentication and Authorization Testing
+
+![Authentication and Authorization](./Day-6-Screenshots/Day-11-Authentication-Authorization.png)
+
+## Learning Outcome
+
+- Understood password hashing and verification.
+- Implemented token-based authentication.
+- Learned how JWT expiration works.
+- Implemented role-based access control.
+- Tested protected API endpoints.
+
+## Conclusion
+
+Successfully implemented a basic authentication and authorization system for the WorkSphere backend using PostgreSQL, bcrypt, and JWT.
+
 ## Author
 Sakshi Gomkale
 
