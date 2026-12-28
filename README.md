@@ -404,6 +404,73 @@ Understood relational database design, table relationships, constraints, indexes
 - [SQLBolt](https://sqlbolt.com/)
 - [PostgreSQL Database Design and Joins Tutorial](https://www.youtube.com/results?search_query=PostgreSQL+database+design+joins+tutorial)
 
+## Day 10 – Express and PostgreSQL Integration
+
+### Objectives
+
+- Connect Express.js with PostgreSQL.
+- Implement database-backed CRUD operations.
+- Validate incoming API requests.
+- Test API endpoints using cURL.
+- Verify database persistence.
+
+### Technologies Used
+
+- Node.js
+- Express.js
+- PostgreSQL
+- pg
+- dotenv
+
+### Features Implemented
+
+- PostgreSQL connection pool.
+- Environment variable configuration.
+- Parameterized SQL queries.
+- GET all employees.
+- GET employee by ID.
+- POST employee.
+- PUT employee.
+- DELETE employee.
+- Input validation.
+- Error handling.
+- Database persistence.
+
+### API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | /api/employees | Get all employees |
+| GET | /api/employees/:id | Get employee by ID |
+| POST | /api/employees | Add employee |
+| PUT | /api/employees/:id | Update employee |
+| DELETE | /api/employees/:id | Delete employee |
+
+### Testing Results
+
+| Test Case | Result |
+|---|---|
+| GET All Employees | Passed |
+| GET Employee by ID | Passed |
+| POST Employee (201 Created) | Passed |
+| PUT Employee | Passed |
+| DELETE Employee (200 OK) | Passed |
+| Employee Not Found (404) | Passed |
+| Input Validation (400) | Passed |
+| Database Persistence | Passed |
+
+### Database Persistence
+
+The application was tested after restarting the backend server. The previously inserted employee record was successfully retrieved from PostgreSQL, confirming database persistence.
+
+### Screenshot
+
+![Database Persistence](./Day-6-Screenshots/Day-10-Database-Persistence.png)
+
+### Outcome
+
+Successfully connected the Express.js backend to PostgreSQL and implemented database-backed Employee CRUD APIs using parameterized SQL queries. Tested API operations, input validation, error handling, and database persistence.
+
 ## Author
 Sakshi Gomkale
 
