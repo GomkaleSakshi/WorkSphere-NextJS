@@ -582,6 +582,40 @@ Protected Response
 
 Successfully implemented a basic authentication and authorization system for the WorkSphere backend using PostgreSQL, bcrypt, and JWT.
 
+# Day 12 – API Documentation & Testing
+
+## Objectives
+- API Documentation
+- Request and Response Contracts
+- Input Validation
+- Pagination
+- Automated API Testing
+
+## Tools Used
+- Node.js
+- Express.js
+- PostgreSQL
+- Swagger UI
+- Jest
+- Supertest
+
+## Implementation
+- Documented Employee and Authentication APIs using Swagger.
+- Implemented request validation.
+- Implemented pagination.
+- Added error handling.
+- Tested invalid input and missing resources.
+
+## Test Results
+- Test Suites: 1 Passed
+- Total Tests: 10 Passed
+- Failed Tests: 0
+
+## Screenshot
+![Swagger Documentation](database/Day-12-Swagger.png)
+
+
+
 ## Author
 Sakshi Gomkale
 

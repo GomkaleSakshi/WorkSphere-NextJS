@@ -6,6 +6,102 @@ const { authenticate, authorize } = require("../middleware/authMiddleware");
 
 const router = express.Router();
 
+/**
+ * @openapi
+ * /api/auth/register:
+ *   post:
+ *     summary: Register a new user
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/RegisterInput'
+ *     responses:
+ *       201:
+ *         description: Registration successful
+ *       400:
+ *         description: Registration failed
+ *
+ * /api/auth/login:
+ *   post:
+ *     summary: Login and generate JWT token
+ *     tags: [Authentication]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             $ref: '#/components/schemas/LoginInput'
+ *     responses:
+ *       200:
+ *         description: JWT token generated
+ *       401:
+ *         description: Invalid credentials
+ *       500:
+ *         description: Login failed
+ *
+ * /api/auth/profile:
+ *   get:
+ *     summary: Get protected profile
+ *     tags: [Authentication]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Profile retrieved
+ *       401:
+ *         description: Authentication failed
+ *
+ * /api/auth/admin:
+ *   get:
+ *     summary: Access admin endpoint
+ *     tags: [Authentication]
+ *     security:
+ *       - bearerAuth: []
+ *     responses:
+ *       200:
+ *         description: Admin access granted
+ *       401:
+ *         description: Authentication failed
+ *       403:
+ *         description: Forbidden
+ *
+ * components:
+ *   schemas:
+ *     RegisterInput:
+ *       type: object
+ *       required:
+ *         - name
+ *         - email
+ *         - password
+ *       properties:
+ *         name:
+ *           type: string
+ *           example: Test User
+ *         email:
+ *           type: string
+ *           example: test@example.com
+ *         password:
+ *           type: string
+ *           format: password
+ *           example: Test123
+ *     LoginInput:
+ *       type: object
+ *       required:
+ *         - email
+ *         - password
+ *       properties:
+ *         email:
+ *           type: string
+ *           example: test@example.com
+ *         password:
+ *           type: string
+ *           format: password
+ *           example: Test123
+ */
+
 router.post("/register", async (req, res) => {
     try {
         const { name, email, password } = req.body;
