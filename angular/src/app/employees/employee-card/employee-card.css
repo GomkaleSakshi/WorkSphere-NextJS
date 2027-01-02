@@ -1,0 +1,21 @@
+.employee-container {
+  padding: 20px;
+}
+
+.employee-card {
+  background: #f4f6f8;
+  padding: 15px;
+  margin: 12px 0;
+  border-radius: 8px;
+  border-left: 4px solid #2563eb;
+}
+
+.employee-card h3 {
+  margin: 0 0 8px;
+  color: #1e293b;
+}
+
+.employee-card p {
+  margin: 0;
+  color: #475569;
+}

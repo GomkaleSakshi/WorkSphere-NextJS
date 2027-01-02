@@ -1,0 +1,8 @@
+<div class="employee-container">
+  <h2>Employee List</h2>
+
+  <div class="employee-card" *ngFor="let employee of employees">
+    <h3>{{ employee.name }}</h3>
+    <p>Department: {{ employee.department }}</p>
+  </div>
+</div>

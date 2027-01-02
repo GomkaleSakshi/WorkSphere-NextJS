@@ -644,6 +644,16 @@ Successfully implemented a basic authentication and authorization system for the
 
 **Status:** Completed
 
+## Day 15 – Angular Fundamentals
+
+- Created Angular project using Angular CLI.
+- Created reusable Employee Card component.
+- Implemented Employee Service using Dependency Injection.
+- Displayed employee data using data binding and *ngFor.
+- Added CSS styling to the Employee Management page.
+
+**Status:** Completed
+
 ## Author
 Sakshi Gomkale
 

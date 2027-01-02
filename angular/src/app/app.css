@@ -1,0 +1,11 @@
+h1 {
+  text-align: center;
+  background: #1e293b;
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+body {
+  font-family: Arial, sans-serif;
+}
