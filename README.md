@@ -630,6 +630,20 @@ Successfully implemented a basic authentication and authorization system for the
 
 **Status:** Completed
 
+## Day 14 – Laravel Eloquent and Validation
+
+- Created Department and Employee Eloquent Models.
+- Implemented One-to-Many relationship.
+- Added department foreign key to employees table.
+- Created StoreEmployeeRequest for validation.
+- Implemented EmployeeController.
+- Added Employee POST API route.
+- Created validation failure feature test.
+- Added API response sample.
+- Created Department-Employee relationship diagram.
+
+**Status:** Completed
+
 ## Author
 Sakshi Gomkale
 

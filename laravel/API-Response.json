@@ -1,0 +1,14 @@
+{
+    "message": "The name field is required. (and 2 more errors)",
+    "errors": {
+        "name": [
+            "The name field is required."
+        ],
+        "email": [
+            "The email field must be a valid email address."
+        ],
+        "department_id": [
+            "The selected department id is invalid."
+        ]
+    }
+}
