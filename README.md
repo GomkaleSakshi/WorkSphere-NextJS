@@ -614,7 +614,21 @@ Successfully implemented a basic authentication and authorization system for the
 ## Screenshot
 ![Swagger Documentation](database/Day-12-Swagger.png)
 
+## Day 13 – Laravel Resource & Migration
 
+- Installed Laravel 12.
+- Created employees database migration.
+- Added employee table fields:
+  - id
+  - name
+  - email
+  - department
+  - timestamps
+- Executed database migration successfully.
+- Created EmployeeResource.
+- Added employee JSON response structure.
+
+**Status:** Completed
 
 ## Author
 Sakshi Gomkale
